@@ -1,6 +1,8 @@
-// render.mjs: turns hall.json into the hall page (dist/index.html).
+// render.mjs: turns hall.json into the hall page.
 // Layout lives here and in assets/. Words live in hall.json; change words there, not here.
 // The page is complete HTML without JavaScript, so any AI that fetches it can read every word.
+// renderHall(data) gives a full document for Vercel; renderHall(data, { fragment: true }) gives the
+// body-only version a private Claude page wraps in its own document.
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -27,6 +29,8 @@ export function phaseMoon(i, n) {
   const seam = f >= 0.999 ? `<path class="ph-seam" d="M33 9 28 17 31 21 23 28 25 32 16 39"/>` : "";
   return `<svg class="phase" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle class="ph-dark" cx="${c}" cy="${c}" r="${r}"/>${lit}${seam}</svg>`;
 }
+
+const restIcon = `<svg class="phase" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle class="rest-ring" cx="22" cy="22" r="17"/><circle class="rest-core" cx="22" cy="22" r="9"/></svg>`;
 
 function heroMoon() {
   return `<svg class="moon" viewBox="0 0 240 240" role="img" aria-label="ดวงจันทร์เต็มดวงที่มีรอยร้าวต่อด้วยทอง">
@@ -56,11 +60,13 @@ function heroMoon() {
 </svg>`;
 }
 
+const waveIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0M3 15c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+
+const outside = (r) => (r.home === "hall" ? "" : ` target="_blank" rel="noopener noreferrer"`);
+
 function room(r) {
-  const outside = r.home !== "hall";
-  const attrs = outside ? ` target="_blank" rel="noopener noreferrer"` : "";
   return `<li class="room room-${esc(r.home)}">
-        <a href="${esc(r.url)}"${attrs}>
+        <a href="${esc(r.url)}"${outside(r)}>
           <span class="room-name">${esc(r.th)}</span>
           <span class="room-en" lang="en">${esc(r.en)}</span>
           <span class="room-what">${esc(r.what)}</span>
@@ -110,34 +116,38 @@ function station(s, i, all, rooms) {
   </article>`;
 }
 
-export function renderHall(data) {
-  const { hall, before, path, stations, rooms, help, map } = data;
-  const raw = hall.repo.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main/hall.json";
-  const startRooms = rooms.filter((r) => r.station === "start");
-
-  return `<!doctype html>
-<html lang="th">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+function headBits(data) {
+  const { hall } = data;
+  return `<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d1424">
 <meta name="robots" content="noindex">
 <title>${esc(hall.name.th)}</title>
 <meta name="description" content="${esc(hall.lede.th)}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/json" href="hall.json" title="hall.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&amp;family=Trirong:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap">
-<link rel="stylesheet" href="assets/hall.css">
-<script src="assets/hall.js" defer></script>
-</head>
-<body id="top">
+<link rel="stylesheet" href="assets/hall.css">`;
+}
+
+function bodyBits(data) {
+  const { hall, before, path, moon, scene, word, stations, rooms, help, map } = data;
+  const raw = hall.repo.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main/hall.json";
+  const startRooms = rooms.filter((r) => r.station === "start");
+  const b = help.breath;
+
+  return `<div class="hall" lang="th">
+<canvas id="sky" aria-hidden="true"></canvas>
 <a class="skip" href="#path">ข้ามไปที่ทางหกสถานี</a>
 
-<header class="hero">
-  <div class="hero-moon">${heroMoon()}</div>
+<header class="hero" id="top">
+  <div class="hero-moon">${heroMoon()}
+    <button type="button" class="moon-button" id="moon-button" aria-label="${esc(moon.label)}" aria-describedby="whisper"></button>
+  </div>
+  <p class="whisper" id="whisper" aria-live="polite">${esc(moon.hint)}</p>
+  <ul class="whispers" hidden>
+    ${moon.whispers.map((w) => `<li>${esc(w)}</li>`).join("\n    ")}
+  </ul>
   <h1>${esc(hall.name.th)}</h1>
   <p class="name-en" lang="en">${esc(hall.name.en)}</p>
   <p class="lede">${esc(hall.lede.th)}</p>
@@ -146,6 +156,7 @@ export function renderHall(data) {
     <a class="btn btn-main" id="go-on" href="#${esc(stations[0].id)}">เริ่มที่สถานีแรก</a>
     <a class="btn btn-quiet" href="#heavy">${esc(help.th)}</a>
   </div>
+  <p class="touch-hint">${esc(scene.touch)}</p>
 </header>
 
 <nav class="phases" aria-label="${stations.length} สถานีบนทางกลับบ้าน">
@@ -156,6 +167,7 @@ export function renderHall(data) {
           `<li><a href="#${esc(s.id)}" data-to="${esc(s.id)}">${phaseMoon(i, stations.length)}<span class="ph-name" aria-hidden="true">${esc(s.short)}</span><span class="sr-only">สถานีที่ ${i + 1} ${esc(s.th)}</span></a></li>`,
       )
       .join("\n    ")}
+    <li class="ph-rest"><a href="#heavy">${restIcon}<span class="ph-name">${esc(help.short)}</span></a></li>
   </ol>
 </nav>
 
@@ -177,14 +189,27 @@ export function renderHall(data) {
     <button type="button" class="text-btn" id="reset">ล้างสถานะการอ่านและคำตอบทั้งหมด</button>
   </section>
 
+  <section class="word" id="word" aria-labelledby="h-word">
+    <h2 id="h-word">${esc(word.th)}<span class="h-en" lang="en">${esc(word.en)}</span></h2>
+    <p class="section-lede">${esc(word.lede)}</p>
+    <form id="word-form" data-after="${esc(word.after)}" autocomplete="off">
+      <label for="word-input">${esc(word.label)}</label>
+      <div class="word-row">
+        <input id="word-input" name="word" type="text" maxlength="48" enterkeyhint="send">
+        <button type="submit" class="btn btn-main">${esc(word.button)}</button>
+      </div>
+    </form>
+    <p class="word-status" id="word-status" aria-live="polite"></p>
+  </section>
+
   <section class="heavy" id="heavy" aria-labelledby="h-heavy">
     <h2 id="h-heavy">${esc(help.th)}<span class="h-en" lang="en">${esc(help.en)}</span></h2>
     <p class="section-lede">${esc(help.lede)}</p>
-    <div class="breath" data-in="${help.breath.in}" data-out="${help.breath.out}" data-rounds="${help.breath.rounds}">
+    <div class="breath" data-in="${b.in}" data-out="${b.out}" data-rounds="${b.rounds}" data-inhale="${esc(b.inhale)}" data-exhale="${esc(b.exhale)}" data-done="${esc(b.done)}">
       <div class="orb" aria-hidden="true"><span></span></div>
       <p class="breath-say" aria-live="polite">พร้อมเมื่อคุณพร้อม</p>
-      <button type="button" class="btn btn-main breath-go">เริ่มหายใจหนึ่งนาที</button>
-      <p class="breath-note">${esc(help.breath.note)}</p>
+      <button type="button" class="btn btn-main breath-go">${esc(b.start)}</button>
+      <p class="breath-note">${esc(b.note)}</p>
     </div>
     <h3>คนจริงที่ติดต่อได้</h3>
     <ul class="people">
@@ -203,7 +228,7 @@ export function renderHall(data) {
       ${rooms
         .map(
           (r) => `<div>
-        <dt><a href="${esc(r.url)}"${r.home === "hall" ? "" : ` target="_blank" rel="noopener noreferrer"`}>${esc(r.th)}</a></dt>
+        <dt><a href="${esc(r.url)}"${outside(r)}>${esc(r.th)}</a></dt>
         <dd lang="en">${esc(r.what_en)}</dd>
         <dd>ต้นฉบับ: ${esc(r.source.where)}</dd>
         <dd>ใครแก้ได้: ${esc(r.source.edit)}</dd>
@@ -228,6 +253,32 @@ export function renderHall(data) {
   <p lang="en">${esc(hall.promise.en)}</p>
   <p>สิทธิ์ตัดสินใจสุดท้ายอยู่ที่ ${esc(hall.keeper)}</p>
 </footer>
+
+<div class="stage" id="stage" hidden>
+  <p class="stage-say" aria-live="polite"></p>
+  <p class="stage-count"></p>
+  <button type="button" class="btn btn-quiet stage-stop">${esc(b.stop)}</button>
+</div>
+
+<button type="button" class="sound" aria-pressed="false" hidden>${waveIcon}<span>${esc(scene.sound)}</span></button>
+</div>
+<script src="assets/scene.js"></script>
+<script src="assets/hall.js"></script>`;
+}
+
+export function renderHall(data, { fragment = false } = {}) {
+  if (fragment) return `${headBits(data)}\n${bodyBits(data)}\n`;
+  return `<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${headBits(data)}
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="hall.json" title="hall.json">
+</head>
+<body>
+${bodyBits(data)}
 </body>
 </html>
 `;

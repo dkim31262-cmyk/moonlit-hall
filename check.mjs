@@ -38,13 +38,27 @@ export function checkHall(data, root) {
   }
 
   // Section headings
-  for (const key of ["before", "path", "help", "map"]) {
+  for (const key of ["before", "path", "word", "help", "map"]) {
     text(data[key]?.th, `${key}.th`);
     text(data[key]?.en, `${key}.en`);
     text(data[key]?.lede, `${key}.lede`);
   }
   text(data.path?.source, "path.source");
   text(data.map?.family, "map.family");
+  for (const key of ["label", "button", "after"]) text(data.word?.[key], `word.${key}`);
+  for (const key of ["touch", "sound"]) text(data.scene?.[key], `scene.${key}`);
+
+  // The moon's lines: short, kind, and the person's own
+  text(data.moon?.label, "moon.label");
+  text(data.moon?.hint, "moon.hint");
+  if (!Array.isArray(data.moon?.whispers) || data.moon.whispers.length < 1) {
+    fail("moon.whispers", "need at least one line");
+  } else {
+    data.moon.whispers.forEach((w, i) => {
+      text(w, `moon.whispers[${i}]`);
+      if (typeof w === "string" && w.length > 90) fail(`moon.whispers[${i}]`, "keep each line under 90 characters");
+    });
+  }
 
   // Stations: the six-station path, in order
   const stationIds = new Set();
@@ -127,8 +141,9 @@ export function checkHall(data, root) {
           fail(`help.breath.${key}`, `must be a whole number from 1 to ${max}`);
         }
       }
-      text(b.note, "help.breath.note");
+      for (const key of ["note", "start", "inhale", "exhale", "done", "stop"]) text(b[key], `help.breath.${key}`);
     }
+    text(help.short, "help.short");
     if (!isObj(help.doctor)) {
       fail("help.doctor", "must stay: the person's own doctor comes first");
     } else {

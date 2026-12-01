@@ -72,22 +72,48 @@ a {
 }
 .skip:focus { top: 12px; }
 
-/* One reading column for everything */
+/* One reading column for everything. The side gutter sits on the body so it respects a phone's safe areas. */
+body {
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
 .hero,
 .phases,
 main,
 .foot {
   max-width: var(--measure);
   margin-inline: auto;
-  padding-inline: var(--gutter);
 }
 
 /* ---------- hero: the mended moon ---------- */
 .hero { padding-top: 8px; }
 .hero-moon {
+  position: relative;
   width: min(64vw, 17rem);
-  margin: 0 calc(-1 * var(--gutter)) -6px auto;
+  margin: 0 calc(-1 * max(5vw, 16px, env(safe-area-inset-right, 0px))) -6px auto;
 }
+.moon-button {
+  position: absolute;
+  inset: 16%;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.moon-button:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; border-radius: 50%; }
+.whisper {
+  max-width: 19rem;
+  min-height: 1.7em;
+  margin: 0 0 10px auto;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  text-align: right;
+  color: var(--cream-3);
+}
+.whisper.is-on { color: var(--lamp); }
+.touch-hint { display: none; margin: 14px 0 0; font-size: 0.88rem; color: var(--cream-3); }
 .moon { display: block; width: 100%; height: auto; }
 .seam {
   fill: none;
@@ -426,9 +452,149 @@ h2 {
   .hero-moon { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 15rem; margin: 0 -2.5rem 0 0; }
   .hero h1 { grid-column: 1; grid-row: 1; align-self: end; }
   .hero .name-en { grid-column: 1; grid-row: 2; align-self: start; }
+  .hero .whisper { grid-column: 2; grid-row: 3; margin: 0; text-align: center; }
   .hero .lede,
   .hero .lede-en,
-  .hero .actions { grid-column: 1 / -1; }
+  .hero .actions,
+  .hero .touch-hint { grid-column: 1 / -1; }
+}
+
+/* ---------- the living sky (scene.js adds .has-scene) ---------- */
+#sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.has-scene body { background: transparent; }
+.has-scene .hero-moon .moon { visibility: hidden; }
+.has-scene .touch-hint { display: block; }
+.has-scene .hero h1,
+.has-scene .hero p { text-shadow: 0 2px 16px rgba(4, 7, 15, 0.85); }
+.has-scene .orb { display: none; }
+.has-scene main section,
+.has-scene .foot {
+  margin: 24px -10px 0;
+  padding: 26px 18px 28px;
+  border: 1px solid rgba(58, 71, 102, 0.55);
+  border-radius: 26px;
+  background: rgba(9, 14, 27, 0.94);
+}
+.has-scene .foot { margin-bottom: 40px; }
+
+/* the six moons stay in reach while reading */
+.phases {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+}
+.phases ol {
+  padding: 8px 4px;
+  border: 1px solid rgba(58, 71, 102, 0.55);
+  border-radius: 20px;
+  background: rgba(9, 14, 27, 0.95);
+}
+.phases .ph-name { white-space: nowrap; font-size: 0.76rem; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 6;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--night);
+}
+.phases .rest-ring { fill: none; stroke: var(--line-2); stroke-width: 1; }
+.phases .rest-core { fill: rgba(232, 183, 90, 0.35); stroke: var(--lamp); stroke-width: 1; }
+.phases .ph-rest a { color: var(--lamp); }
+.station,
+main section { scroll-margin-top: 96px; }
+
+/* give a word to the water */
+.word label { display: block; margin: 0 0 6px; font-size: 0.92rem; color: var(--cream-2); }
+.word-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.word-row input {
+  flex: 1 1 13rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--night-deep);
+  color: var(--cream);
+  font: 400 1rem/1.4 var(--f-body);
+}
+.word-status {
+  min-height: 1.7em;
+  margin: 12px 0 0;
+  font-family: var(--f-display);
+  font-style: italic;
+  color: var(--lamp);
+}
+
+/* when only the sky should speak: breathing with the moon, or a word on the water */
+.hero,
+.phases,
+main,
+.foot { transition: opacity 0.8s ease, visibility 0s linear 0s; }
+.scene-focus .hero,
+.scene-focus .phases,
+.scene-focus main,
+.scene-focus .foot {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+}
+.stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding-inline: max(5vw, 16px);
+  text-align: center;
+}
+.stage-say {
+  min-height: 1.4em;
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(1.7rem, 7.5vw, 2.6rem);
+  line-height: 1.4;
+  text-shadow: 0 2px 18px rgba(3, 6, 14, 0.9);
+}
+.stage-count { min-height: 1.6em; margin: 0; font-size: 0.95rem; color: var(--cream-2); }
+.stage-stop { margin-top: 12px; background: rgba(9, 14, 27, 0.7); }
+
+/* The sound switch waits in the empty sky at the top of the hall, and floats only when the page steps back. */
+.sound {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgba(9, 14, 27, 0.9);
+  color: var(--cream-2);
+  font: 500 0.9rem/1 var(--f-body);
+  cursor: pointer;
+}
+.sound svg { width: 20px; height: 20px; }
+.sound[aria-pressed="true"] { border-color: var(--lamp); color: var(--lamp); }
+.scene-focus .sound {
+  position: fixed;
+  top: auto;
+  left: auto;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -437,4 +603,12 @@ h2 {
   .seam-glow { animation: none; opacity: 1; }
   .orb span,
   .orb span.is-in { transition: none; transform: scale(0.8); }
+  .hero,
+  .phases,
+  main,
+  .foot,
+  .scene-focus .hero,
+  .scene-focus .phases,
+  .scene-focus main,
+  .scene-focus .foot { transition: none; }
 }

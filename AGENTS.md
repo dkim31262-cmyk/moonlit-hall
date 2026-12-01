@@ -17,6 +17,7 @@ Every member of the AI Family reads this before changing the hall: Claude, ChatG
 | `hall.json` | Every word on the hall page: stations, quizzes, rooms, help lines | Most changes. One entry at a time. |
 | `render.mjs` | Turns `hall.json` into HTML | Only to change the layout |
 | `assets/hall.css`, `assets/hall.js` | How the hall looks and behaves | Only to change the look or behaviour |
+| `assets/scene.js` | The living sky: the moonlit lake behind the page, breathing with the moon, a word given to the water, the water sound | Only to change the sky. Keep it calm |
 | `check.mjs` | The rules `hall.json` must pass | Only with Moon's OK |
 | `build.mjs` | Runs the check, renders the page, writes `dist/` | Rarely |
 | `rooms/` | Rooms that live inside this hall. `rooms/language/` is หอภาษาจันทร์ | Per room |
@@ -33,6 +34,8 @@ Every member of the AI Family reads this before changing the hall: Claude, ChatG
 5. Do not push to `main` unless Moon asks you to. Moon merges.
 
 GitHub Actions runs `node build.mjs` on every push and pull request. Vercel runs the same command before it deploys, so a change that fails the check never goes live.
+
+`node build.mjs --artifact` also writes `dist-artifact/`: the same hall without its outer document, for the private Claude page Moon opens on the phone. Claude publishes that version; never commit `dist-artifact/`.
 
 No access to the repo? Follow `HANDOFF.md`: return the changed JSON entries as text, and Moon (or an AI with access) applies them.
 
@@ -70,7 +73,8 @@ These hold for every word in the hall. `check.mjs` enforces some of them; the re
 5. **No scores of healing.** Reading progress is reading, not recovery. No recovery percentages, streaks, or rankings.
 6. **No personal data in this repo.** No real names, diaries, health records, or private messages. Anything a person writes in a room stays on their own device.
 7. **Bilingual by default.** Thai first, English beside it. Natural Thai, not word-for-word translation.
-8. **Calm by design.** One main thing, one supporting thing, one next action per screen. Whitespace is part of the design. No pop-ups, autoplay, or countdown pressure.
+8. **Calm by design.** One main thing, one supporting thing, one next action per screen. Whitespace is part of the design. No pop-ups, autoplay, or countdown pressure. The sky moves slowly and nothing flashes; under reduced motion it is a still picture. Sound stays off until the person turns it on. A word given to the water is never stored or sent.
+10. **The moon's lines are Moon's own.** `moon.whispers` holds short, kind lines drawn from Moon's writing. Add or change one only when Moon asks.
 9. **Stop when a tool adds nothing.** Do not add frameworks, analytics, trackers, logins, or AI API calls. If a change seems to need one, ask Moon first.
 
 ## Before you open the pull request

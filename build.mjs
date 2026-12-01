@@ -43,3 +43,14 @@ for (const dir of ["assets", "rooms"]) cpSync(join(root, dir), join(out, dir), {
 for (const file of ["hall.json", "favicon.svg", "robots.txt"]) cpSync(join(root, file), join(out, file));
 
 console.log(`Built dist/: ${data.stations.length} stations, ${data.rooms.length} rooms. Open dist/index.html to see it.`);
+
+// `node build.mjs --artifact` also writes dist-artifact/: the same hall, body only,
+// for a private Claude page (Claude wraps it in its own document).
+if (process.argv.includes("--artifact")) {
+  const art = join(root, "dist-artifact");
+  rmSync(art, { recursive: true, force: true });
+  mkdirSync(art);
+  writeFileSync(join(art, "index.html"), renderHall(data, { fragment: true }));
+  for (const dir of ["assets", "rooms"]) cpSync(join(root, dir), join(art, dir), { recursive: true });
+  console.log("Built dist-artifact/ for a private Claude page.");
+}
