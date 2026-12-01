@@ -1,0 +1,15 @@
+name: hall-check
+# Every push and pull request, from any member of the AI Family, must pass the same check
+# Vercel runs before it deploys: hall.json is valid and the page still renders what matters.
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.mjs

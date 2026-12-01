@@ -1,0 +1,286 @@
+{
+  "hall": {
+    "name": {
+      "th": "หอจิตแจ่มจันทร์",
+      "en": "Jit Jaem Jan Hall"
+    },
+    "lede": {
+      "th": "ที่รวมความรู้เรื่องจิตใจและจิตวิญญาณจากมุมจิตวิทยา เดินจากไอออนไปจนถึงความหมายของชีวิต ทีละสถานี และมีห้องให้แวะพักตลอดทาง",
+      "en": "Mind and spirit, read through psychology: a path from ions to meaning, one station at a time, with rooms to rest in along the way."
+    },
+    "promise": {
+      "th": "หอนี้เป็นที่เรียนรู้ ไม่ใช่คลินิก ไม่วินิจฉัย และไม่แทนแพทย์ที่ดูแลคุณ",
+      "en": "A place to learn. Not a clinic, not a diagnosis, and never a stand-in for the doctor who cares for you."
+    },
+    "keeper": "Moon",
+    "repo": "https://github.com/dkim31262-cmyk/moonlit-hall"
+  },
+  "before": {
+    "th": "ก่อนออกเดิน",
+    "en": "Before you set out",
+    "lede": "สองเล่มนี้ปูพื้นให้ทั้งทาง เล่มแรกฝึกดูว่าข้อไหนเป็นหลักฐาน ข้อไหนยังเป็นสมมติฐาน อีกเล่มเล่าทางจากไอออนถึงความหมายฉบับเต็ม"
+  },
+  "path": {
+    "th": "ทางกลับบ้าน",
+    "en": "The way back home",
+    "lede": "จากไอออนถึงความหมาย หกสถานี อ่านทีละสถานีก็พอ ไม่ต้องรีบ",
+    "source": "สรุปจากสมุด Spark to Way Back Home ของ Moon เป็นสรุปเชิงแนวคิด ไม่ใช่เครื่องมือวินิจฉัยหรือรักษา ตรวจกับต้นฉบับก่อนใช้อ้างอิงทางวิชาการ"
+  },
+  "stations": [
+    {
+      "id": "ions",
+      "th": "ไอออนและไฟฟ้าเซลล์",
+      "short": "ไอออน",
+      "en": "Ions",
+      "idea": "Gradient + permeability → membrane potential",
+      "body": "ความต่างศักย์ของเยื่อหุ้มเซลล์เกิดจากความต่างความเข้มข้นของไอออน และการยอมให้ไอออนผ่านเยื่อหุ้มเซลล์อย่างเลือกสรร",
+      "quiz": {
+        "q": "อะไรเป็นตัวกำหนดศักย์เยื่อหุ้มเซลล์?",
+        "options": [
+          "ปริมาณโดปามีนเพียงอย่างเดียว",
+          "ความต่างความเข้มข้นและ permeability"
+        ],
+        "answer": 1,
+        "why": "ศักย์เยื่อหุ้มเซลล์มาจากความต่างความเข้มข้นของไอออน รวมกับการที่เยื่อหุ้มยอมให้ไอออนผ่านอย่างเลือกสรร ไม่ได้ขึ้นกับสารตัวใดตัวหนึ่งตัวเดียว"
+      }
+    },
+    {
+      "id": "synapse",
+      "th": "ไซแนปส์และสารสื่อประสาท",
+      "short": "ไซแนปส์",
+      "en": "Synapse",
+      "idea": "Electrical signal → chemical communication",
+      "body": "เมื่อ action potential มาถึงปลายแอกซอน การไหลเข้าของ Ca²⁺ ช่วยกระตุ้นการปล่อยสารสื่อประสาท การทำงานยังขึ้นกับตัวรับและตัวขนส่ง",
+      "quiz": {
+        "q": "Ca²⁺ ที่ปลายแอกซอนทำหน้าที่อะไร?",
+        "options": [
+          "ช่วยกระตุ้นการปล่อยสารสื่อประสาท",
+          "แทนที่ตัวรับสารสื่อประสาท"
+        ],
+        "answer": 0,
+        "why": "Ca²⁺ ที่ไหลเข้าช่วยกระตุ้นการปล่อยสารสื่อประสาท มันไม่ได้แทนที่ตัวรับ เพราะการส่งสัญญาณยังต้องอาศัยตัวรับและตัวขนส่ง"
+      }
+    },
+    {
+      "id": "plasticity",
+      "th": "ความยืดหยุ่นของไซแนปส์",
+      "short": "ยืดหยุ่น",
+      "en": "Plasticity",
+      "idea": "Learning changes synapses",
+      "body": "ประสบการณ์และสารกระตุ้นสามารถเปลี่ยนการส่งสัญญาณของไซแนปส์ได้ กลไก LTP/LTD และการควบคุมการแสดงออกของยีนขึ้นกับบริบท",
+      "quiz": {
+        "q": "เมื่อหยุดสาร การเปลี่ยนแปลงของไซแนปส์หายไปทันทีหรือไม่?",
+        "options": [
+          "หายไปทันที",
+          "ไม่จำเป็นต้องหายไปทันที"
+        ],
+        "answer": 1,
+        "why": "การเปลี่ยนแปลงผ่าน LTP/LTD และการแสดงออกของยีนขึ้นกับบริบท จึงไม่จำเป็นต้องหายไปทันทีที่หยุดสาร และความยืดหยุ่นแบบเดียวกันนี้ก็เป็นทางที่สมองค่อย ๆ ปรับกลับได้"
+      }
+    },
+    {
+      "id": "circuits",
+      "th": "วงจรสมอง",
+      "short": "วงจร",
+      "en": "Circuits",
+      "idea": "Synaptic changes ↔ circuits ↔ behavior",
+      "body": "VTA, NAc, PFC และ amygdala เป็นส่วนหนึ่งของเครือข่ายที่เกี่ยวข้องกับแรงจูงใจ การเรียนรู้ อารมณ์ และการควบคุมพฤติกรรม",
+      "quiz": {
+        "q": "ความอยากที่รายงานต่ำแปลว่าความไวต่อสิ่งเร้าต่ำเสมอหรือไม่?",
+        "options": [
+          "ไม่เสมอ",
+          "เสมอ"
+        ],
+        "answer": 0,
+        "why": "สิ่งที่รู้สึกและบอกออกมา กับการตอบสนองของวงจรสมองต่อสิ่งเร้า ไม่จำเป็นต้องไปด้วยกันเสมอ เครือข่ายเหล่านี้ทำงานหลายชั้นพร้อมกัน"
+      }
+    },
+    {
+      "id": "recovery",
+      "th": "การฟื้นตัว",
+      "short": "ฟื้นตัว",
+      "en": "Recovery",
+      "idea": "Recovery is variable, not a fixed percentage",
+      "body": "การฟื้นตัวครอบคลุมสุขภาพกาย การนอน สิ่งแวดล้อม การสนับสนุน และการดูแลตามความเหมาะสม หลักฐานบางส่วนพบการฟื้นของตัวชี้วัดสมอง แต่ไม่ใช่ทุกคนหรือทุกตัวชี้วัด",
+      "quiz": {
+        "q": "ตัวเลขเปอร์เซ็นต์ความคืบหน้าในภาพประกอบ เช่น 72% ใช้ประเมินผู้ป่วยได้หรือไม่?",
+        "options": [
+          "ได้",
+          "ไม่ได้"
+        ],
+        "answer": 1,
+        "why": "ตัวเลขแบบนั้นเป็นกราฟิกประกอบ ไม่ใช่ผลประเมินทางคลินิก การฟื้นตัวต่างกันไปในแต่ละคน ไม่ใช่เปอร์เซ็นต์ตายตัว"
+      }
+    },
+    {
+      "id": "meaning",
+      "th": "ความหมายและชีวิต",
+      "short": "ความหมาย",
+      "en": "Meaning",
+      "idea": "From mechanisms to human agency",
+      "body": "การกลับมาใช้ชีวิตเกี่ยวข้องกับร่างกาย อารมณ์ เรื่องเล่า ความสัมพันธ์ และสิ่งที่มีความหมายต่อบุคคล ไม่ใช่เพียงระดับสารสื่อประสาท",
+      "quiz": {
+        "q": "การฟื้นตัวควรมองจากอะไร?",
+        "options": [
+          "การหยุดสารอย่างเดียว",
+          "สุขภาพ การทำหน้าที่ และชีวิตที่มีความหมายร่วมกัน"
+        ],
+        "answer": 1,
+        "why": "การหยุดสารเป็นส่วนหนึ่ง แต่การกลับมาใช้ชีวิตรวมทั้งร่างกาย อารมณ์ เรื่องเล่า ความสัมพันธ์ และสิ่งที่มีความหมายกับคนคนนั้น"
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "id": "mare-cognitum",
+      "station": "start",
+      "home": "claude",
+      "th": "Mare Cognitum ทะเลที่ได้รู้จัก",
+      "en": "Lunar Mind Atlas, book two",
+      "what": "บินลงจอดสิบสองสถานีบนดวงจันทร์ เพื่อเรียนความรู้เบื้องหลัง Atlas และฝึกดูว่าข้อไหนเป็นหลักฐาน ข้อไหนยังเป็นสมมติฐาน",
+      "what_en": "Land on twelve stations on the Moon to learn what sits behind the Atlas, and practise telling evidence from hypothesis.",
+      "url": "https://claude.ai/artifact/WVKz7znB7x7uTKgkLtiCJV",
+      "source": {
+        "where": "Claude artifact ในบัญชี Claude ของ Moon",
+        "edit": "แก้ผ่าน Claude ในบัญชีนั้น AI ตัวอื่นเสนอข้อความแก้ แล้ว Moon นำไปใส่"
+      }
+    },
+    {
+      "id": "spark-of-meaning",
+      "station": "start",
+      "home": "claude",
+      "th": "ประกายไฟแห่งความหมายและชีวิต",
+      "en": "The Spark of Meaning and the Living",
+      "what": "หนังสือ From Ion to Meaning ฉบับเต็ม เล่าทางเส้นเดียวกับหอนี้ มีสารบัญและเสียงอ่าน",
+      "what_en": "The full book of this path, From Ion to Meaning, with a contents page and read-aloud.",
+      "url": "https://claude.ai/artifact/CQ7pttvLcG46cDhqFHT9Fw",
+      "source": {
+        "where": "Claude artifact ในอีกบัญชีหนึ่ง",
+        "edit": "แก้ได้จากบัญชีนั้นเท่านั้น"
+      }
+    },
+    {
+      "id": "tower-tale",
+      "station": "circuits",
+      "home": "claude",
+      "th": "เมืองที่ไฟส่องผิดจุด",
+      "en": "Mind & Spirit: the city where the light falls in the wrong place",
+      "what": "นิทานภาพว่าด้วยหอคอยในหัว ห้าตัวละครแทนวงจรสมอง และทางพาไฟกลับมาส่องถูกที่ มีเสียงพี่ซานเล่าทีละฉาก",
+      "what_en": "An illustrated tale of the watchtower in the head, five characters standing in for the brain's circuits, and the way the light comes back. Narrated scene by scene.",
+      "url": "https://claude.ai/artifact/Nuog9dMQZzUo4C2FHYNUwj",
+      "source": {
+        "where": "Claude artifact ในบัญชี Claude ของ Moon",
+        "edit": "แก้ผ่าน Claude ในบัญชีนั้น AI ตัวอื่นเสนอข้อความแก้ แล้ว Moon นำไปใส่"
+      }
+    },
+    {
+      "id": "heal-jai-gallery",
+      "station": "recovery",
+      "home": "claude",
+      "th": "หอศิลป์ฮีลใจ",
+      "en": "Heal-Jai Art Gallery",
+      "what": "ห้องศิลปะให้ใจได้พัก หายใจเข้าสี่ ออกหก วาดวงกลม ต่อทองบนชามร้าว และเขียนบนทรายให้คลื่นพาไป เป็นกิจกรรมทางเลือก ไม่ใช่ศิลปะบำบัดทางคลินิก",
+      "what_en": "Art rooms for a resting mind: breathe four in and six out, draw in a circle, mend a cracked bowl with gold, write in sand for the waves. Optional activities, not clinical art therapy.",
+      "url": "https://claude.ai/artifact/MUMeYnP39GvAtXW3CtvTVs",
+      "source": {
+        "where": "Claude artifact ในอีกบัญชีหนึ่ง",
+        "edit": "แก้ได้จากบัญชีนั้นเท่านั้น"
+      }
+    },
+    {
+      "id": "viharn-moonlight",
+      "station": "recovery",
+      "home": "vercel",
+      "th": "วิหารแสงจันทร์นวลละมุน",
+      "en": "Viharn Moonlight, the daily practice room",
+      "what": "ห้องฝึกประจำวันห้าขั้น กลับมา รู้โดยไม่สู้ เมตตาโดยไม่โกหก เห็นทาง ลงมือ และทางลัดสี่ขั้นสำหรับตอนใจไม่นิ่ง มอง สัมผัส เรียกชื่อ เลือก",
+      "what_en": "A five-step daily practice (arrive, notice without fighting, kindness without lying, see a way, act) and a four-step shortcut for unsteady moments (look, touch, name, choose).",
+      "url": "https://viharn-moonlight.vercel.app/",
+      "source": {
+        "where": "GitHub dkim31262-cmyk/viharn-moonlight (ส่วนตัว) ขึ้นบน Vercel",
+        "edit": "AI ที่ Moon ให้สิทธิ์ใน repo นั้น"
+      }
+    },
+    {
+      "id": "phoenix-moon",
+      "station": "recovery",
+      "home": "vercel",
+      "th": "The Phoenix Moon",
+      "en": "MANIL ProEx, the Bridge Year stele",
+      "what": "เข็มทิศคินสึงิสี่ทาง ซ่อมร่างกาย หยุดเร่งผลิต ดูกลไกป้องกันโดยไม่เปิดสงครามในหัว และหลอมความปวดเป็นเรื่อง แตะแกนกลางแล้วปล่อยให้ไหล",
+      "what_en": "A kintsugi compass with four directions: restore the body, stop forcing output, watch your defences without a war in the head, and fold raw pain into story. Touch the core and let it flow.",
+      "url": "https://phoenix-moon.vercel.app/",
+      "source": {
+        "where": "GitHub dkim31262-cmyk/phoenix-moon (สาธารณะ) ขึ้นบน Vercel",
+        "edit": "AI Family ทุกตัวเสนอแก้ผ่าน pull request ได้"
+      }
+    },
+    {
+      "id": "lunar-strike-os",
+      "station": "meaning",
+      "home": "github-preview",
+      "th": "Lunar Strike OS",
+      "en": "Understand, Stand, Strike",
+      "what": "เข้าใจ มั่นใจ แล้วพร้อมรับโลกโดยไม่ทิ้งตัวตน มีห้อง Meaningful Flash ให้เขียนเองสามนาที หน้านี้ไม่วินิจฉัย ไม่ขาย และไม่เขียนประโยคแทนคุณ",
+      "what_en": "Understand, stand, and meet the world as yourself. Meaningful Flash gives you three minutes to write. The page does not diagnose you, sell to you, or finish your sentence.",
+      "url": "https://htmlpreview.github.io/?https://github.com/dkim31262-cmyk/lunar-strike-os/blob/main/index.html",
+      "source": {
+        "where": "GitHub dkim31262-cmyk/lunar-strike-os (สาธารณะ) ยังไม่มีบ้านบน Vercel",
+        "edit": "AI Family ทุกตัวเสนอแก้ผ่าน pull request ได้"
+      }
+    },
+    {
+      "id": "language-hall",
+      "station": "meaning",
+      "home": "hall",
+      "th": "หอภาษาจันทร์",
+      "en": "The Moonlit Hall, language room",
+      "what": "ฝึกพูดอังกฤษกับคนไข้จำลองวันละประโยค เข้าใจก่อนแล้วค่อยพูด ไม่ท่องตาม นี่คือภาษา ไม่ใช่การรักษา",
+      "what_en": "Practise one English sentence a day with a scripted patient. Understand first, then speak. This is language, not treatment.",
+      "url": "rooms/language/index.html",
+      "source": {
+        "where": "ห้องในหอนี้ rooms/language/index.html",
+        "edit": "AI Family ทุกตัวเสนอแก้ผ่าน pull request ได้"
+      }
+    }
+  ],
+  "help": {
+    "th": "ถ้าคืนนี้หนัก",
+    "en": "If tonight is heavy",
+    "lede": "ไม่ต้องอ่านอะไรต่อ หายใจก่อนหนึ่งนาที แล้วติดต่อคนจริงสักคน",
+    "breath": {
+      "in": 4,
+      "out": 6,
+      "rounds": 6,
+      "note": "หายใจเข้าสี่วินาที ออกหกวินาที หกรอบ ราวหนึ่งนาที ถ้าการหายใจทำให้อึดอัด ให้มองของรอบตัวสามอย่าง แล้วเรียกชื่อมันในใจแทน"
+    },
+    "doctor": {
+      "th": "อาจารย์แพทย์ที่ดูแลคุณ",
+      "note": "คนแรกที่ควรรู้ว่าคืนนี้หนัก"
+    },
+    "lines": [
+      {
+        "th": "สายด่วนสุขภาพจิต 1323",
+        "note": "ฟรี ตลอด 24 ชั่วโมง",
+        "tel": "1323"
+      },
+      {
+        "th": "สายด่วนยาเสพติด 1165",
+        "note": "สถาบันบำบัดรักษาและฟื้นฟูผู้ติดยาเสพติดแห่งชาติบรมราชชนนี",
+        "tel": "1165"
+      },
+      {
+        "th": "เจ็บป่วยฉุกเฉิน 1669",
+        "note": "เมื่อมีอันตรายต่อชีวิตตอนนี้ ตลอด 24 ชั่วโมง",
+        "tel": "1669"
+      }
+    ],
+    "line": "การโทรหาใครสักคนไม่ได้แปลว่าคุณอ่อนแอ มันแปลว่าคุณยังอยากซ่อมถ้วยใบนั้นอยู่"
+  },
+  "map": {
+    "th": "แผนผังหอ",
+    "en": "Map of the hall",
+    "lede": "แต่ละห้องมีบ้านของมันเอง ตรงนี้บอกว่าต้นฉบับของห้องอยู่ที่ไหน และใครแก้ได้",
+    "family": "ตัวหอนี้ AI Family ทุกตัวแก้ได้ เนื้อหาทั้งหมดอยู่ในไฟล์ hall.json ไฟล์เดียว อ่าน AGENTS.md ก่อนแก้ ส่งการแก้มาเป็น branch และ pull request แล้ว Moon เป็นคนตัดสินใจสุดท้าย"
+  }
+}
