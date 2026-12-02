@@ -1,0 +1,387 @@
+/* แสงที่ไม่รีบ: how the walls look.
+   The art is the light in each room. The wall label borrows that light (--room)
+   for its hairline, its room number and its instructions; everything else stays quiet.
+   Without JavaScript the rooms read as a plain list of wall labels. */
+:root {
+  color-scheme: dark;
+  --wall: #090d18;
+  --pearl: #ece4d3;
+  --pearl-2: #aaa293;
+  --room: #d8e2ee;
+  --f-serif: "Trirong", "Noto Serif Thai", Georgia, serif;
+  --f-sans: "Anuphan", "Noto Sans Thai", "Leelawadee UI", "Thonburi", system-ui, sans-serif;
+  --gutter: max(16px, env(safe-area-inset-left));
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body { margin: 0; background: var(--wall); color: var(--pearl); }
+
+body {
+  font: 400 1rem/1.6 var(--f-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, var(--room) 65%, transparent);
+  text-underline-offset: 4px;
+}
+
+button,
+input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--room); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- the top bar ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(6px, env(safe-area-inset-top)) 10px 0 var(--gutter);
+}
+.bar-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--pearl-2);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.bar-link:hover { color: var(--pearl); }
+.bar > .bar-link { padding-left: 0; }
+.show-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 0.95rem;
+  color: var(--pearl-2);
+}
+/* The exhibition breathes with the hall: four seconds in, six out. */
+.breath-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--room);
+  transition: background-color 1.2s ease;
+  animation: breathe 10s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(0.55); opacity: 0.45; }
+  40% { transform: scale(1.2); opacity: 1; }
+}
+
+/* ---------- wall labels ---------- */
+.rooms { max-width: 34rem; margin: 0 auto; padding: 32px 16px 64px; }
+.room + .room { margin-top: 64px; }
+
+.label {
+  padding-left: 16px;
+  border-left: 1px solid var(--room);
+  transition: border-color 1.2s ease;
+}
+.label > :last-child { margin-bottom: 0; }
+
+.no {
+  margin: 0 0 2px;
+  font-family: var(--f-serif);
+  font-size: 0.95rem;
+  color: var(--room);
+}
+.label h2 {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 7.4vw, 2.4rem);
+  line-height: 1.35;
+}
+.en-title {
+  margin: 0 0 10px;
+  font-family: var(--f-serif);
+  font-style: italic;
+  color: var(--pearl-2);
+}
+.credit {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--pearl-2);
+}
+.note {
+  max-width: 34em;
+  margin: 0 0 10px;
+  font-family: var(--f-serif);
+  font-size: 1.04rem;
+  line-height: 1.85;
+}
+.note.en { font-style: italic; font-size: 0.98rem; line-height: 1.7; color: var(--pearl-2); }
+.how {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--room) 50%, var(--pearl));
+}
+.how.en { color: var(--pearl-2); }
+
+.en-toggle {
+  margin-top: 6px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pearl-2);
+  font-size: 0.84rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(236, 228, 211, 0.3);
+  text-underline-offset: 4px;
+}
+
+/* the entrance and the way out */
+.private { margin: 0 0 6px; font-size: 0.86rem; line-height: 1.65; color: var(--room); }
+.show-title {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: clamp(3rem, 15.5vw, 5.8rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.show-title.is-small { font-size: clamp(2.4rem, 11vw, 4rem); }
+.show-en {
+  margin: 0 0 14px;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--pearl-2);
+}
+
+/* things to press inside a label */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 12px;
+  margin-top: 12px;
+}
+.field { display: grid; gap: 4px; flex: 1 1 11rem; font-size: 0.84rem; color: var(--pearl-2); }
+.field input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(236, 228, 211, 0.24);
+  border-radius: 10px;
+  background: rgba(9, 13, 24, 0.7);
+  font-family: var(--f-serif);
+  font-size: 1.02rem;
+}
+.field input:focus { border-color: var(--room); outline: none; }
+.quiet {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(236, 228, 211, 0.26);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pearl);
+  font-size: 0.92rem;
+}
+.keep {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--room);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--room) 14%, transparent);
+  color: var(--pearl);
+  font-size: 1rem;
+}
+.status { min-height: 1.4em; margin: 8px 0 0; font-size: 0.86rem; color: var(--pearl-2); }
+
+.exits { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 14px 0 0; }
+.exits a { display: inline-flex; align-items: center; min-height: 44px; color: var(--room); }
+.heavy {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(236, 228, 211, 0.14);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--pearl-2);
+}
+.heavy p { margin: 0; }
+.lines { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.lines a { display: inline-flex; align-items: center; min-height: 40px; color: var(--pearl); }
+
+/* ---------- with JavaScript: one room at a time, the art behind its label ---------- */
+#art,
+.scrim,
+.walk { display: none; }
+
+html.js body { position: fixed; inset: 0; overflow: hidden; }
+
+html.js #art {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  transition: opacity 0.9s ease;
+}
+
+html.js .scrim {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64vh;
+  background: linear-gradient(to top, rgba(9, 13, 24, 0.92) 0%, rgba(9, 13, 24, 0.74) 40%, rgba(9, 13, 24, 0) 100%);
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+html.js[data-work="yours"] .scrim { height: 34vh; }
+
+html.js .bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  background: linear-gradient(to bottom, rgba(9, 13, 24, 0.66), rgba(9, 13, 24, 0));
+  pointer-events: none;
+}
+html.js .bar a,
+html.js .bar button { pointer-events: auto; }
+
+html.js .rooms {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+html.js .room { display: none; margin: 0; }
+html.js .room.is-here { display: block; }
+
+/* The label lets touches through to the art, except on its links, buttons and fields. */
+html.js .label {
+  position: absolute;
+  left: var(--gutter);
+  right: 16px;
+  bottom: calc(66px + env(safe-area-inset-bottom));
+  max-width: 27rem;
+  max-height: calc(100dvh - 150px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: none;
+  transition: opacity 0.9s ease, border-color 1.2s ease;
+}
+html.js .label a,
+html.js .label button,
+html.js .label input,
+html.js .label label { pointer-events: auto; }
+html.js.show-en .label { pointer-events: auto; }
+
+.en { display: none; }
+html:not(.js) .en,
+html.js.show-en .en { display: block; }
+
+html.js .walk {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 2px 10px max(6px, env(safe-area-inset-bottom)) calc(var(--gutter) - 10px);
+}
+.walk-btn {
+  min-height: 52px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--pearl-2);
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+.walk-btn:hover { color: var(--pearl); }
+#prev { justify-self: start; }
+#next {
+  justify-self: end;
+  color: var(--pearl);
+  text-decoration: underline;
+  text-decoration-color: var(--room);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+.where { margin: 0; font-family: var(--f-serif); font-size: 0.92rem; color: var(--pearl-2); white-space: nowrap; }
+
+/* walking between rooms: the lights dim, then the next room lights up */
+html.walking #art,
+html.walking .room.is-here .label { opacity: 0; transition-duration: 0.5s; }
+
+/* Once the visitor touches a piece, its label steps back to the title,
+   and "อ่านป้าย" brings the whole label back. */
+.more {
+  display: none;
+  align-items: center;
+  min-height: 40px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--room);
+  font-size: 0.86rem;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--room) 45%, transparent);
+  text-underline-offset: 4px;
+}
+html.js.touched .room .credit,
+html.js.touched .room .note,
+html.js.touched .room .how,
+html.js.touched .room .en-toggle { display: none; }
+html.js.touched .room .more { display: inline-flex; }
+html.js.touched .room .en-title { margin-bottom: 0; }
+html.js.touched .scrim { height: 30vh; }
+
+/* labels off: only the art */
+html.bare .label,
+html.bare .scrim { opacity: 0; visibility: hidden; }
+
+/* The one slow arrival: the title settles like light on a wall. */
+html.js .door.is-here .show-title { animation: settle 2.8s ease 0.5s both; }
+@keyframes settle {
+  from { opacity: 0; filter: blur(8px); letter-spacing: 0.04em; }
+  to { opacity: 1; filter: blur(0); letter-spacing: -0.01em; }
+}
+
+@media (max-width: 359px) {
+  .show-name { display: none; }
+}
+
+@media (min-width: 900px) {
+  html.js .label { left: max(48px, 6vw); bottom: 96px; }
+  html.js .scrim { background: linear-gradient(to top, rgba(9, 13, 24, 0.85), rgba(9, 13, 24, 0) 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath-dot,
+  html.js .door.is-here .show-title { animation: none; }
+  html.js #art,
+  html.js .label,
+  html.js .scrim { transition: none; }
+}

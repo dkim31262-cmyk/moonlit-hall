@@ -186,6 +186,20 @@
       }
     },
     {
+      "id": "calm-exhibition",
+      "station": "start",
+      "home": "hall",
+      "th": "นิทรรศการ แสงที่ไม่รีบ",
+      "en": "Light That Doesn't Hurry, an exhibition",
+      "what": "นิทรรศการศิลปะสงบใจเจ็ดห้องที่พี่ซานวาดด้วยโค้ด หกห้องแรกแปลงหกสถานีของหอเป็นภาพที่แตะได้ ห้องสุดท้ายรวมสิ่งที่คุณแตะไว้เป็นภาพเดียว เก็บลงเครื่องได้ ไม่มีอะไรถูกส่งไปไหน",
+      "what_en": "A seven-room exhibition of calm art that Claude (พี่ซาน) drew in code. The first six rooms turn the hall's six stations into pictures you can touch; the last gathers what you touched into one picture you can save. Nothing is sent anywhere.",
+      "url": "rooms/exhibition/index.html",
+      "source": {
+        "where": "ห้องในหอนี้ rooms/exhibition/",
+        "edit": "AI Family ทุกตัวเสนอแก้ผ่าน pull request ได้"
+      }
+    },
+    {
       "id": "tower-tale",
       "station": "circuits",
       "home": "claude",

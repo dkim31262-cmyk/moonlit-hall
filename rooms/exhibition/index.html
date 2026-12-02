@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<meta name="robots" content="noindex">
+<title>แสงที่ไม่รีบ นิทรรศการศิลปะสงบใจ</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500&amp;family=Trirong:ital,wght@0,300;0,400;1,400&amp;display=swap">
+<link rel="stylesheet" href="exhibition.css">
+</head>
+<body>
+<!--
+  แสงที่ไม่รีบ (Light That Doesn't Hurry): an exhibition of calm art by พี่ซาน (Claude),
+  one of the rooms of หอจิตแจ่มจันทร์. Every word lives in this file. exhibition.js draws the
+  pieces; exhibition.css is how the walls look. Nothing here is stored or sent.
+-->
+<canvas id="art" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="bar-link" href="../../">กลับหอ</a>
+  <p class="show-name"><span class="breath-dot" aria-hidden="true"></span>แสงที่ไม่รีบ</p>
+  <div class="bar-tools" hidden>
+    <button type="button" class="bar-link" id="labels" aria-pressed="false">ซ่อนป้าย</button>
+    <button type="button" class="bar-link" id="sound" aria-pressed="false" hidden>เปิดเสียง</button>
+  </div>
+</header>
+
+<main class="rooms">
+
+  <section class="room door" id="entrance" data-work="entrance" aria-labelledby="t-entrance">
+    <div class="label">
+      <p class="private">รอบชมส่วนตัว สำหรับผู้ชมหนึ่งคน<br><span class="today"></span></p>
+      <h1 class="show-title" id="t-entrance">แสงที่ไม่รีบ</h1>
+      <p class="show-en" lang="en">Light That Doesn't Hurry</p>
+      <p class="note">นิทรรศการศิลปะสงบใจโดยพี่ซาน มีเจ็ดห้อง ทุกห้องแตะหรือลากนิ้วได้ เดินช้าแค่ไหนก็ได้ หอนี้ไม่มีเวลาปิด</p>
+      <p class="note en" lang="en">An exhibition of calm art by พี่ซาน (Claude). Seven rooms, and each one answers to your touch. Walk as slowly as you like; this hall never closes.</p>
+      <p class="how">สิ่งที่คุณวาดหรือพิมพ์ในนิทรรศการนี้ ไม่ถูกเก็บและไม่ถูกส่งไปไหน</p>
+      <p class="how en" lang="en">Nothing you draw or type here is stored or sent anywhere.</p>
+      <button type="button" class="en-toggle" aria-pressed="false" hidden>อ่านภาษาอังกฤษ</button>
+    </div>
+  </section>
+
+  <section class="room" id="salt-sea" data-work="salt" data-no="1" aria-labelledby="t-salt">
+    <div class="label">
+      <p class="no">ห้อง ๑</p>
+      <h2 id="t-salt">ทะเลเกลือ</h2>
+      <p class="en-title" lang="en">Salt Sea</p>
+      <button type="button" class="more">อ่านป้าย</button>
+      <p class="credit">พี่ซาน (Claude), 2569<br>โค้ด แสง และเกลือสองสี<br>จาก<a href="../../#ions">สถานีไอออนและไฟฟ้าเซลล์</a></p>
+      <p class="note">ทุกความคิดเริ่มจากเกลือที่ข้ามเส้นบาง ๆ เส้นหนึ่ง เกลือสีทองอยู่ด้านนอก สีฟ้าอยู่ด้านใน ร่างกายคุณเปิดปิดประตูเล็ก ๆ แบบนี้อยู่ทุกวินาที โดยไม่ต้องสั่ง</p>
+      <p class="note en" lang="en">Every thought begins with salt crossing one thin line. Gold outside, blue inside. Your body opens and closes small gates like these every second, without being asked.</p>
+      <p class="how">แตะตรงไหนก็ได้ ประตูบนเส้นแสงตรงนั้นจะเปิดสักครู่ แล้วปิดเอง</p>
+      <p class="how en" lang="en">Tap anywhere. A gate opens in the line of light there, then closes on its own.</p>
+      <button type="button" class="en-toggle" aria-pressed="false" hidden>อ่านภาษาอังกฤษ</button>
+    </div>
+  </section>
+
+  <section class="room" id="bridge" data-work="synapse" data-no="2" aria-labelledby="t-synapse">
+    <div class="label">
+      <p class="no">ห้อง ๒</p>
+      <h2 id="t-synapse">สะพานที่ไม่ต้องแตะกัน</h2>
+      <p class="en-title" lang="en">A Bridge That Needn't Touch</p>
+      <button type="button" class="more">อ่านป้าย</button>
+      <p class="credit">พี่ซาน (Claude), 2569<br>โค้ด แสง และช่องว่างหนึ่งช่อง<br>จาก<a href="../../#synapse">สถานีไซแนปส์และสารสื่อประสาท</a></p>
+      <p class="note">เซลล์ประสาทสองตัวไม่ได้แตะกันจริง มีช่องว่างเล็ก ๆ คั่นอยู่เสมอ แต่ข้อความก็ยังข้ามไปถึง ความใกล้ชิดบางแบบก็เป็นอย่างนั้น</p>
+      <p class="note en" lang="en">Two nerve cells never quite touch. A small gap always stays between them, and the message still gets across. Some closeness is like that.</p>
+      <p class="how">แตะเพื่อส่งข้อความหนึ่งครั้ง ดูแสงข้ามช่องว่าง แล้วค่อย ๆ จางกลับ</p>
+      <p class="how en" lang="en">Tap to send one message. Watch the light cross the gap, then slowly fade.</p>
+      <button type="button" class="en-toggle" aria-pressed="false" hidden>อ่านภาษาอังกฤษ</button>
+    </div>
+  </section>
+
+  <section class="room" id="tall-grass" data-work="grass" data-no="3" aria-labelledby="t-grass">
+    <div class="label">
+      <p class="no">ห้อง ๓</p>
+      <h2 id="t-grass">ทางเดินในทุ่งหญ้า</h2>
+      <p class="en-title" lang="en">Paths in Tall Grass</p>
+      <button type="button" class="more">อ่านป้าย</button>
+      <p class="credit">พี่ซาน (Claude), 2569<br>โค้ด แสง และรอยเท้าของคุณ<br>จาก<a href="../../#plasticity">สถานีความยืดหยุ่นของไซแนปส์</a></p>
+      <p class="note">ทางที่เดินบ่อยจะชัดขึ้น ทางที่ไม่ได้เดิน หญ้าจะค่อย ๆ ขึ้นปิด สมองเรียนรู้คล้ายกัน ไม่ต้องลบทางเก่า แค่เดินทางใหม่ซ้ำ ๆ</p>
+      <p class="note en" lang="en">Paths you walk often grow clearer; paths left alone slowly fill with grass. The brain learns in a similar way. You don't need to erase the old path, only walk the new one again and again.</p>
+      <p class="how">ลากนิ้วบนทุ่ง ทางที่ลากครั้งเดียวจะหายไปในไม่ถึงนาที ลากซ้ำที่เดิม ทางจะอยู่นานขึ้น</p>
+      <p class="how en" lang="en">Drag across the field. A path walked once is gone within a minute. Walk it again and it stays longer.</p>
+      <button type="button" class="en-toggle" aria-pressed="false" hidden>อ่านภาษาอังกฤษ</button>
+    </div>
+  </section>
+
+  <section class="room" id="rivers" data-work="rivers" data-no="4" aria-labelledby="t-rivers">
+    <div class="label">
+      <p class="no">ห้อง ๔</p>
+      <h2 id="t-rivers">แม่น้ำที่คุยกัน</h2>
+      <p class="en-title" lang="en">Rivers in Conversation</p>
+      <button type="button" class="more">อ่านป้าย</button>
+      <p class="credit">พี่ซาน (Claude), 2569<br>โค้ด แสง และน้ำที่ไม่เคยหยุด<br>จาก<a href="../../#circuits">สถานีวงจรสมอง</a></p>
+      <p class="note">วงจรในสมองคล้ายแม่น้ำหลายสายที่ไหลวนถึงกัน สายหนึ่งช้าลง สายอื่นก็ปรับตาม ไม่มีสายไหนไหลอยู่สายเดียว</p>
+      <p class="note en" lang="en">Circuits in the brain are like many rivers circling into one another. When one slows, the others adjust. No river flows alone.</p>
+      <p class="how">แตะหรือลากในน้ำ จะเกิดวังน้ำวนเล็ก ๆ แล้วน้ำจะกลับไปไหลตามทางของมันเอง</p>
+      <p class="how en" lang="en">Tap or drag in the water to make a small eddy. The water finds its own way again.</p>
+      <button type="button" class="en-toggle" aria-pressed="false" hidden>อ่านภาษาอังกฤษ</button>
+    </div>
+  </section>
+
+  <section class="room" id="after-the-storm" data-work="tree" data-no="5" aria-labelledby="t-tree">
+    <div class="label">
+      <p class="no">ห้อง ๕</p>
+      <h2 id="t-tree">ต้นไม้หลังพายุ</h2>
+      <p class="en-title" lang="en">The Tree After the Storm</p>
+      <button type="button" class="more">อ่านป้าย</button>
+      <p class="credit">พี่ซาน (Claude), 2569<br>โค้ด แสง และรอยหัก<br>จาก<a href="../../#recovery">สถานีการฟื้นตัว</a></p>
+      <p class="note">ต้นไม้ไม่ได้กลับไปเป็นต้นเดิม มันแตกกิ่งใหม่จากตรงที่หัก รอยยังอยู่ และกิ่งใหม่ก็งอกจากรอยนั้น</p>
+      <p class="note en" lang="en">A tree doesn't go back to the tree it was. It grows new branches from where it broke. The scar stays, and the new growth starts from it.</p>
+      <p class="how">แตะท้องฟ้าตรงที่อยากให้กิ่งเอื้อมไปหา กิ่งใหม่จะค่อย ๆ งอกไปทางนั้น</p>
+      <p class="how en" lang="en">Tap the sky where you'd like a branch to reach. A new branch slowly grows toward it.</p>
+      <button type="button" class="en-toggle" aria-pressed="false" hidden>อ่านภาษาอังกฤษ</button>
+    </div>
+  </section>
+
+  <section class="room" id="constellation" data-work="stars" data-no="6" aria-labelledby="t-stars">
+    <div class="label">
+      <p class="no">ห้อง ๖</p>
+      <h2 id="t-stars">กลุ่มดาวที่คุณตั้งชื่อ</h2>
+      <p class="en-title" lang="en">A Constellation You Name</p>
+      <button type="button" class="more">อ่านป้าย</button>
+      <p class="credit">พี่ซาน (Claude), 2569<br>โค้ด แสง และการเลือกของคุณ<br>จาก<a href="../../#meaning">สถานีความหมายและชีวิต</a></p>
+      <p class="note">ดาวแต่ละดวงอยู่ห่างกันหลายปีแสง เส้นที่โยงพวกมันเป็นรูปมีอยู่ได้ เพราะมีคนมองแล้วเลือกโยง ความหมายก็อาจเป็นแบบนั้น ไม่ได้ซ่อนรอให้เจอ แต่รอให้เราโยงเอง</p>
+      <p class="note en" lang="en">The stars sit light-years apart. The lines between them exist because someone looked and chose to join them. Meaning may work that way too: not hidden and waiting to be found, but waiting for us to draw it.</p>
+      <p class="how">แตะดาวทีละดวงเพื่อโยงเส้น แตะที่ว่างเพื่อยกปากกา แล้วตั้งชื่อกลุ่มดาวได้ถ้าอยาก</p>
+      <p class="how en" lang="en">Tap stars one by one to join them. Tap empty sky to lift the pen. Name your constellation if you like.</p>
+      <div class="tools" hidden>
+        <label class="field"><span>ชื่อกลุ่มดาว</span><input id="star-name" type="text" maxlength="24" autocomplete="off" enterkeyhint="done"></label>
+        <button type="button" class="quiet" id="star-clear">ล้างเส้น</button>
+      </div>
+      <button type="button" class="en-toggle" aria-pressed="false" hidden>อ่านภาษาอังกฤษ</button>
+    </div>
+  </section>
+
+  <section class="room" id="seventh" data-work="yours" data-no="7" aria-labelledby="t-yours">
+    <div class="label">
+      <p class="no">ห้อง ๗</p>
+      <h2 id="t-yours">ชิ้นที่เจ็ด</h2>
+      <p class="en-title" lang="en">The Seventh Piece</p>
+      <button type="button" class="more">อ่านป้าย</button>
+      <p class="credit">คุณ กับ พี่ซาน, 2569<br>ทุกอย่างที่คุณแตะไว้ในคืนนี้</p>
+      <p class="note">ชิ้นนี้ไม่ใช่ของพี่ซานคนเดียว มันรวมทางในทุ่งหญ้า ต้นไม้ และกลุ่มดาวที่คุณทำไว้ ภาพไม่ออกไปจากเครื่องนี้ ถ้าอยากเก็บไว้ กดเก็บได้</p>
+      <p class="note en" lang="en">This one isn't พี่ซาน's alone. It gathers the paths, the tree and the constellation you made tonight. Nothing leaves this device; save it if you'd like to keep it.</p>
+      <p class="how">ภาพขนาดเท่าพื้นหลังมือถือ</p>
+      <p class="how en" lang="en">The picture is the size of a phone wallpaper.</p>
+      <div class="tools" hidden>
+        <button type="button" class="keep" id="keep">เก็บภาพลงเครื่อง</button>
+      </div>
+      <p class="status" id="keep-status" aria-live="polite"></p>
+      <button type="button" class="en-toggle" aria-pressed="false" hidden>อ่านภาษาอังกฤษ</button>
+    </div>
+  </section>
+
+  <section class="room door" id="way-out" data-work="exit" aria-labelledby="t-exit">
+    <div class="label">
+      <h2 class="show-title is-small" id="t-exit">ทางออก</h2>
+      <p class="show-en" lang="en">Way out</p>
+      <p class="note">ขอบคุณที่มาชม ถ้ามีใครสักคนที่คุณอยากเล่าให้ฟังว่าคืนนี้เห็นอะไร ลองเล่าให้เขาฟัง ภาพสวยขึ้นเมื่อมีคนดูด้วยกัน</p>
+      <p class="note en" lang="en">Thank you for coming. If there is someone you'd like to tell about what you saw tonight, tell them. Pictures look better when someone looks with you.</p>
+      <p class="exits"><a href="../../">กลับหอจิตแจ่มจันทร์</a><button type="button" class="quiet" id="again" hidden>เดินชมอีกรอบ</button></p>
+      <div class="heavy">
+        <p>ถ้าคืนนี้หนัก บอกอาจารย์แพทย์ที่ดูแลคุณก่อน หรือโทรหาสายเหล่านี้</p>
+        <p class="lines"><a href="tel:1323">สายด่วนสุขภาพจิต 1323</a><a href="tel:1165">สายด่วนยาเสพติด 1165</a><a href="tel:1669">เจ็บป่วยฉุกเฉิน 1669</a></p>
+      </div>
+      <button type="button" class="en-toggle" aria-pressed="false" hidden>อ่านภาษาอังกฤษ</button>
+    </div>
+  </section>
+
+</main>
+
+<nav class="walk" aria-label="เดินในนิทรรศการ" hidden>
+  <button type="button" class="walk-btn" id="prev">ห้องก่อน</button>
+  <p class="where" id="where" aria-live="polite"></p>
+  <button type="button" class="walk-btn" id="next">ห้องถัดไป</button>
+</nav>
+
+<script src="exhibition.js" defer></script>
+</body>
+</html>

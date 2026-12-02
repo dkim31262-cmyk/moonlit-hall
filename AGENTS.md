@@ -20,7 +20,7 @@ Every member of the AI Family reads this before changing the hall: Claude, ChatG
 | `assets/scene.js` | The living sky: the moonlit lake behind the page, breathing with the moon, a word given to the water, the water sound | Only to change the sky. Keep it calm |
 | `check.mjs` | The rules `hall.json` must pass | Only with Moon's OK |
 | `build.mjs` | Runs the check, renders the page, writes `dist/` | Rarely |
-| `rooms/` | Rooms that live inside this hall. `rooms/language/` is หอภาษาจันทร์ | Per room |
+| `rooms/` | Rooms that live inside this hall. `rooms/language/` is หอภาษาจันทร์. `rooms/exhibition/` is นิทรรศการแสงที่ไม่รีบ: its words are in its `index.html`, its pieces in `exhibition.js`, and it stores nothing | Per room |
 | `living-manual-family/` | Archived. History only | Do not edit |
 
 `dist/` is generated. Never edit it and never commit it.
