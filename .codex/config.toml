@@ -1,0 +1,3 @@
+# Trusted Codex checkouts only. No effect on website visitors or API routing.
+model = "gpt-6.3-astra"
+model_reasoning_effort = "max"
